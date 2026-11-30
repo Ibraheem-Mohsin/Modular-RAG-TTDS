@@ -1,0 +1,876 @@
+{
+  "positive_questions": 16,
+  "negative_questions": 2,
+  "top_k": 3,
+  "results": {
+    "modular": {
+      "config": {
+        "router": "adaptive",
+        "reranker": "mmr",
+        "generator": "openai",
+        "candidate_k": 10,
+        "top_k": 3,
+        "max_per_document": 2,
+        "context_chars": 10000,
+        "mmr_lambda": 0.8,
+        "min_similarity": 0.3,
+        "model": "gpt-6-luna",
+        "reasoning_effort": "low",
+        "max_output_tokens": 1200
+      },
+      "metrics": {
+        "hit_at_k": 1.0,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 0.9688
+      },
+      "positive_gate_abstentions": [],
+      "negative_gate_checks": [
+        {
+          "id": "negative-01",
+          "question": "Who won the 2022 FIFA World Cup?",
+          "route": "semantic",
+          "retrieved_sources": [
+            "05_it_services.md",
+            "10_computing_course.md",
+            "09_fees.md"
+          ],
+          "expected_sources": [],
+          "gate_passed_by": null
+        },
+        {
+          "id": "negative-02",
+          "question": "What is the university vice chancellor's personal phone number?",
+          "route": "semantic",
+          "retrieved_sources": [
+            "05_it_services.md",
+            "08_academic_integrity.md",
+            "02_library.md"
+          ],
+          "expected_sources": [],
+          "gate_passed_by": null
+        }
+      ],
+      "details": [
+        {
+          "id": "exact-01",
+          "question": "Under LIB-204, how many books may an undergraduate borrow, and for how long?",
+          "route": "keyword",
+          "retrieved_sources": [
+            "02_library.md",
+            "01_registration.md",
+            "09_fees.md"
+          ],
+          "expected_sources": [
+            "02_library.md"
+          ],
+          "gate_passed_by": "similarity"
+        },
+        {
+          "id": "exact-02",
+          "question": "What GPA and completed credits does SCH-101 require for renewal?",
+          "route": "keyword",
+          "retrieved_sources": [
+            "03_financial_aid.md",
+            "08_academic_integrity.md",
+            "01_registration.md"
+          ],
+          "expected_sources": [
+            "03_financial_aid.md"
+          ],
+          "gate_passed_by": "similarity"
+        },
+        {
+          "id": "exact-03",
+          "question": "What are the CS-301 prerequisites?",
+          "route": "keyword",
+          "retrieved_sources": [
+            "10_computing_course.md",
+            "01_registration.md"
+          ],
+          "expected_sources": [
+            "10_computing_course.md"
+          ],
+          "gate_passed_by": "similarity"
+        },
+        {
+          "id": "exact-04",
+          "question": "What does FIN-200 say about a withdrawal in teaching week three?",
+          "route": "keyword",
+          "retrieved_sources": [
+            "01_registration.md",
+            "09_fees.md"
+          ],
+          "expected_sources": [
+            "09_fees.md"
+          ],
+          "gate_passed_by": "similarity"
+        },
+        {
+          "id": "semantic-01",
+          "question": "My computer broke and I need a device to study for a few days. What can I do?",
+          "route": "semantic",
+          "retrieved_sources": [
+            "05_it_services.md",
+            "06_accessibility.md",
+            "02_library.md"
+          ],
+          "expected_sources": [
+            "05_it_services.md"
+          ],
+          "gate_passed_by": "similarity"
+        },
+        {
+          "id": "semantic-02",
+          "question": "I cannot afford an unexpected essential expense. Is there money available that I do not have to pay back?",
+          "route": "semantic",
+          "retrieved_sources": [
+            "03_financial_aid.md",
+            "09_fees.md"
+          ],
+          "expected_sources": [
+            "03_financial_aid.md"
+          ],
+          "gate_passed_by": "similarity"
+        },
+        {
+          "id": "semantic-03",
+          "question": "I lost the phone used to sign in and cannot get into my university account. Who can restore access?",
+          "route": "semantic",
+          "retrieved_sources": [
+            "05_it_services.md",
+            "01_registration.md"
+          ],
+          "expected_sources": [
+            "05_it_services.md"
+          ],
+          "gate_passed_by": "similarity"
+        },
+        {
+          "id": "semantic-04",
+          "question": "A long-term condition makes timed tests difficult for me. How can I arrange extra time?",
+          "route": "semantic",
+          "retrieved_sources": [
+            "06_accessibility.md",
+            "04_assessment.md"
+          ],
+          "expected_sources": [
+            "06_accessibility.md"
+          ],
+          "gate_passed_by": "similarity"
+        },
+        {
+          "id": "semantic-05",
+          "question": "Can friends sleep in my residence room, and when must we keep the noise down?",
+          "route": "multi_query",
+          "retrieved_sources": [
+            "07_housing.md",
+            "02_library.md"
+          ],
+          "expected_sources": [
+            "07_housing.md"
+          ],
+          "gate_passed_by": "similarity"
+        },
+        {
+          "id": "semantic-06",
+          "question": "I think my published mark was calculated incorrectly. How long do I have to challenge it?",
+          "route": "semantic",
+          "retrieved_sources": [
+            "04_assessment.md",
+            "10_computing_course.md"
+          ],
+          "expected_sources": [
+            "04_assessment.md"
+          ],
+          "gate_passed_by": "similarity"
+        },
+        {
+          "id": "exact-05",
+          "question": "What are the CS-301 project team size and submission requirements?",
+          "route": "keyword",
+          "retrieved_sources": [
+            "10_computing_course.md",
+            "07_housing.md"
+          ],
+          "expected_sources": [
+            "10_computing_course.md"
+          ],
+          "gate_passed_by": "similarity"
+        },
+        {
+          "id": "exact-07",
+          "question": "What does LIB-204 say?",
+          "route": "keyword",
+          "retrieved_sources": [
+            "02_library.md"
+          ],
+          "expected_sources": [
+            "02_library.md"
+          ],
+          "gate_passed_by": "identifier"
+        },
+        {
+          "id": "exact-06",
+          "question": "When is the merit scholarship renewal application deadline?",
+          "route": "semantic",
+          "retrieved_sources": [
+            "03_financial_aid.md",
+            "09_fees.md",
+            "04_assessment.md"
+          ],
+          "expected_sources": [
+            "03_financial_aid.md"
+          ],
+          "gate_passed_by": "similarity"
+        },
+        {
+          "id": "multi-01",
+          "question": "Can I withdraw in week six, and would any tuition be refunded?",
+          "route": "multi_query",
+          "retrieved_sources": [
+            "01_registration.md",
+            "09_fees.md"
+          ],
+          "expected_sources": [
+            "01_registration.md",
+            "09_fees.md"
+          ],
+          "gate_passed_by": "similarity"
+        },
+        {
+          "id": "multi-02",
+          "question": "What is the final exam weighting for CS-301 and what minimum attendance makes me eligible to sit it?",
+          "route": "multi_query",
+          "retrieved_sources": [
+            "10_computing_course.md",
+            "04_assessment.md"
+          ],
+          "expected_sources": [
+            "04_assessment.md",
+            "10_computing_course.md"
+          ],
+          "gate_passed_by": "similarity"
+        },
+        {
+          "id": "multi-03",
+          "question": "For the CS-301 project, what AI help is allowed and what information must an AI disclosure contain?",
+          "route": "multi_query",
+          "retrieved_sources": [
+            "10_computing_course.md",
+            "08_academic_integrity.md"
+          ],
+          "expected_sources": [
+            "08_academic_integrity.md",
+            "10_computing_course.md"
+          ],
+          "gate_passed_by": "similarity"
+        },
+        {
+          "id": "negative-01",
+          "question": "Who won the 2022 FIFA World Cup?",
+          "route": "semantic",
+          "retrieved_sources": [
+            "05_it_services.md",
+            "10_computing_course.md",
+            "09_fees.md"
+          ],
+          "expected_sources": [],
+          "gate_passed_by": null
+        },
+        {
+          "id": "negative-02",
+          "question": "What is the university vice chancellor's personal phone number?",
+          "route": "semantic",
+          "retrieved_sources": [
+            "05_it_services.md",
+            "08_academic_integrity.md",
+            "02_library.md"
+          ],
+          "expected_sources": [],
+          "gate_passed_by": null
+        }
+      ]
+    },
+    "semantic_baseline": {
+      "config": {
+        "router": "semantic",
+        "reranker": "identity",
+        "generator": "openai",
+        "candidate_k": 10,
+        "top_k": 3,
+        "max_per_document": 2,
+        "context_chars": 10000,
+        "mmr_lambda": 0.8,
+        "min_similarity": 0.3,
+        "model": "gpt-6-luna",
+        "reasoning_effort": "low",
+        "max_output_tokens": 1200
+      },
+      "metrics": {
+        "hit_at_k": 0.9375,
+        "recall_at_k": 0.9375,
+        "mrr_at_k": 0.9062
+      },
+      "positive_gate_abstentions": [
+        {
+          "id": "exact-07",
+          "question": "What does LIB-204 say?",
+          "route": "semantic",
+          "retrieved_sources": [
+            "08_academic_integrity.md",
+            "10_computing_course.md"
+          ],
+          "expected_sources": [
+            "02_library.md"
+          ],
+          "gate_passed_by": null
+        }
+      ],
+      "negative_gate_checks": [
+        {
+          "id": "negative-01",
+          "question": "Who won the 2022 FIFA World Cup?",
+          "route": "semantic",
+          "retrieved_sources": [
+            "05_it_services.md",
+            "09_fees.md",
+            "10_computing_course.md"
+          ],
+          "expected_sources": [],
+          "gate_passed_by": null
+        },
+        {
+          "id": "negative-02",
+          "question": "What is the university vice chancellor's personal phone number?",
+          "route": "semantic",
+          "retrieved_sources": [
+            "05_it_services.md",
+            "08_academic_integrity.md",
+            "03_financial_aid.md"
+          ],
+          "expected_sources": [],
+          "gate_passed_by": null
+        }
+      ],
+      "details": [
+        {
+          "id": "exact-01",
+          "question": "Under LIB-204, how many books may an undergraduate borrow, and for how long?",
+          "route": "semantic",
+          "retrieved_sources": [
+            "02_library.md",
+            "01_registration.md"
+          ],
+          "expected_sources": [
+            "02_library.md"
+          ],
+          "gate_passed_by": "similarity"
+        },
+        {
+          "id": "exact-02",
+          "question": "What GPA and completed credits does SCH-101 require for renewal?",
+          "route": "semantic",
+          "retrieved_sources": [
+            "03_financial_aid.md",
+            "01_registration.md"
+          ],
+          "expected_sources": [
+            "03_financial_aid.md"
+          ],
+          "gate_passed_by": "similarity"
+        },
+        {
+          "id": "exact-03",
+          "question": "What are the CS-301 prerequisites?",
+          "route": "semantic",
+          "retrieved_sources": [
+            "10_computing_course.md",
+            "01_registration.md"
+          ],
+          "expected_sources": [
+            "10_computing_course.md"
+          ],
+          "gate_passed_by": "similarity"
+        },
+        {
+          "id": "exact-04",
+          "question": "What does FIN-200 say about a withdrawal in teaching week three?",
+          "route": "semantic",
+          "retrieved_sources": [
+            "01_registration.md",
+            "09_fees.md"
+          ],
+          "expected_sources": [
+            "09_fees.md"
+          ],
+          "gate_passed_by": "similarity"
+        },
+        {
+          "id": "semantic-01",
+          "question": "My computer broke and I need a device to study for a few days. What can I do?",
+          "route": "semantic",
+          "retrieved_sources": [
+            "05_it_services.md",
+            "06_accessibility.md"
+          ],
+          "expected_sources": [
+            "05_it_services.md"
+          ],
+          "gate_passed_by": "similarity"
+        },
+        {
+          "id": "semantic-02",
+          "question": "I cannot afford an unexpected essential expense. Is there money available that I do not have to pay back?",
+          "route": "semantic",
+          "retrieved_sources": [
+            "03_financial_aid.md",
+            "09_fees.md"
+          ],
+          "expected_sources": [
+            "03_financial_aid.md"
+          ],
+          "gate_passed_by": "similarity"
+        },
+        {
+          "id": "semantic-03",
+          "question": "I lost the phone used to sign in and cannot get into my university account. Who can restore access?",
+          "route": "semantic",
+          "retrieved_sources": [
+            "05_it_services.md",
+            "01_registration.md"
+          ],
+          "expected_sources": [
+            "05_it_services.md"
+          ],
+          "gate_passed_by": "similarity"
+        },
+        {
+          "id": "semantic-04",
+          "question": "A long-term condition makes timed tests difficult for me. How can I arrange extra time?",
+          "route": "semantic",
+          "retrieved_sources": [
+            "06_accessibility.md",
+            "04_assessment.md"
+          ],
+          "expected_sources": [
+            "06_accessibility.md"
+          ],
+          "gate_passed_by": "similarity"
+        },
+        {
+          "id": "semantic-05",
+          "question": "Can friends sleep in my residence room, and when must we keep the noise down?",
+          "route": "semantic",
+          "retrieved_sources": [
+            "07_housing.md",
+            "02_library.md"
+          ],
+          "expected_sources": [
+            "07_housing.md"
+          ],
+          "gate_passed_by": "similarity"
+        },
+        {
+          "id": "semantic-06",
+          "question": "I think my published mark was calculated incorrectly. How long do I have to challenge it?",
+          "route": "semantic",
+          "retrieved_sources": [
+            "04_assessment.md",
+            "10_computing_course.md"
+          ],
+          "expected_sources": [
+            "04_assessment.md"
+          ],
+          "gate_passed_by": "similarity"
+        },
+        {
+          "id": "exact-05",
+          "question": "What are the CS-301 project team size and submission requirements?",
+          "route": "semantic",
+          "retrieved_sources": [
+            "10_computing_course.md",
+            "04_assessment.md"
+          ],
+          "expected_sources": [
+            "10_computing_course.md"
+          ],
+          "gate_passed_by": "similarity"
+        },
+        {
+          "id": "exact-07",
+          "question": "What does LIB-204 say?",
+          "route": "semantic",
+          "retrieved_sources": [
+            "08_academic_integrity.md",
+            "10_computing_course.md"
+          ],
+          "expected_sources": [
+            "02_library.md"
+          ],
+          "gate_passed_by": null
+        },
+        {
+          "id": "exact-06",
+          "question": "When is the merit scholarship renewal application deadline?",
+          "route": "semantic",
+          "retrieved_sources": [
+            "03_financial_aid.md",
+            "09_fees.md"
+          ],
+          "expected_sources": [
+            "03_financial_aid.md"
+          ],
+          "gate_passed_by": "similarity"
+        },
+        {
+          "id": "multi-01",
+          "question": "Can I withdraw in week six, and would any tuition be refunded?",
+          "route": "semantic",
+          "retrieved_sources": [
+            "01_registration.md",
+            "09_fees.md"
+          ],
+          "expected_sources": [
+            "01_registration.md",
+            "09_fees.md"
+          ],
+          "gate_passed_by": "similarity"
+        },
+        {
+          "id": "multi-02",
+          "question": "What is the final exam weighting for CS-301 and what minimum attendance makes me eligible to sit it?",
+          "route": "semantic",
+          "retrieved_sources": [
+            "10_computing_course.md",
+            "04_assessment.md"
+          ],
+          "expected_sources": [
+            "04_assessment.md",
+            "10_computing_course.md"
+          ],
+          "gate_passed_by": "similarity"
+        },
+        {
+          "id": "multi-03",
+          "question": "For the CS-301 project, what AI help is allowed and what information must an AI disclosure contain?",
+          "route": "semantic",
+          "retrieved_sources": [
+            "10_computing_course.md",
+            "08_academic_integrity.md"
+          ],
+          "expected_sources": [
+            "08_academic_integrity.md",
+            "10_computing_course.md"
+          ],
+          "gate_passed_by": "similarity"
+        },
+        {
+          "id": "negative-01",
+          "question": "Who won the 2022 FIFA World Cup?",
+          "route": "semantic",
+          "retrieved_sources": [
+            "05_it_services.md",
+            "09_fees.md",
+            "10_computing_course.md"
+          ],
+          "expected_sources": [],
+          "gate_passed_by": null
+        },
+        {
+          "id": "negative-02",
+          "question": "What is the university vice chancellor's personal phone number?",
+          "route": "semantic",
+          "retrieved_sources": [
+            "05_it_services.md",
+            "08_academic_integrity.md",
+            "03_financial_aid.md"
+          ],
+          "expected_sources": [],
+          "gate_passed_by": null
+        }
+      ]
+    },
+    "keyword_baseline": {
+      "config": {
+        "router": "keyword",
+        "reranker": "identity",
+        "generator": "openai",
+        "candidate_k": 10,
+        "top_k": 3,
+        "max_per_document": 2,
+        "context_chars": 10000,
+        "mmr_lambda": 0.8,
+        "min_similarity": 0.3,
+        "model": "gpt-6-luna",
+        "reasoning_effort": "low",
+        "max_output_tokens": 1200
+      },
+      "metrics": {
+        "hit_at_k": 0.9375,
+        "recall_at_k": 0.9375,
+        "mrr_at_k": 0.9375
+      },
+      "positive_gate_abstentions": [],
+      "negative_gate_checks": [
+        {
+          "id": "negative-01",
+          "question": "Who won the 2022 FIFA World Cup?",
+          "route": "keyword",
+          "retrieved_sources": [],
+          "expected_sources": [],
+          "gate_passed_by": null
+        },
+        {
+          "id": "negative-02",
+          "question": "What is the university vice chancellor's personal phone number?",
+          "route": "keyword",
+          "retrieved_sources": [
+            "05_it_services.md",
+            "08_academic_integrity.md"
+          ],
+          "expected_sources": [],
+          "gate_passed_by": null
+        }
+      ],
+      "details": [
+        {
+          "id": "exact-01",
+          "question": "Under LIB-204, how many books may an undergraduate borrow, and for how long?",
+          "route": "keyword",
+          "retrieved_sources": [
+            "02_library.md",
+            "10_computing_course.md",
+            "05_it_services.md"
+          ],
+          "expected_sources": [
+            "02_library.md"
+          ],
+          "gate_passed_by": "similarity"
+        },
+        {
+          "id": "exact-02",
+          "question": "What GPA and completed credits does SCH-101 require for renewal?",
+          "route": "keyword",
+          "retrieved_sources": [
+            "03_financial_aid.md",
+            "08_academic_integrity.md",
+            "01_registration.md"
+          ],
+          "expected_sources": [
+            "03_financial_aid.md"
+          ],
+          "gate_passed_by": "similarity"
+        },
+        {
+          "id": "exact-03",
+          "question": "What are the CS-301 prerequisites?",
+          "route": "keyword",
+          "retrieved_sources": [
+            "10_computing_course.md",
+            "01_registration.md"
+          ],
+          "expected_sources": [
+            "10_computing_course.md"
+          ],
+          "gate_passed_by": "similarity"
+        },
+        {
+          "id": "exact-04",
+          "question": "What does FIN-200 say about a withdrawal in teaching week three?",
+          "route": "keyword",
+          "retrieved_sources": [
+            "09_fees.md",
+            "01_registration.md",
+            "06_accessibility.md"
+          ],
+          "expected_sources": [
+            "09_fees.md"
+          ],
+          "gate_passed_by": "similarity"
+        },
+        {
+          "id": "semantic-01",
+          "question": "My computer broke and I need a device to study for a few days. What can I do?",
+          "route": "keyword",
+          "retrieved_sources": [
+            "05_it_services.md",
+            "10_computing_course.md",
+            "03_financial_aid.md"
+          ],
+          "expected_sources": [
+            "05_it_services.md"
+          ],
+          "gate_passed_by": "similarity"
+        },
+        {
+          "id": "semantic-02",
+          "question": "I cannot afford an unexpected essential expense. Is there money available that I do not have to pay back?",
+          "route": "keyword",
+          "retrieved_sources": [
+            "03_financial_aid.md",
+            "05_it_services.md",
+            "02_library.md"
+          ],
+          "expected_sources": [
+            "03_financial_aid.md"
+          ],
+          "gate_passed_by": "similarity"
+        },
+        {
+          "id": "semantic-03",
+          "question": "I lost the phone used to sign in and cannot get into my university account. Who can restore access?",
+          "route": "keyword",
+          "retrieved_sources": [
+            "05_it_services.md",
+            "02_library.md"
+          ],
+          "expected_sources": [
+            "05_it_services.md"
+          ],
+          "gate_passed_by": "similarity"
+        },
+        {
+          "id": "semantic-04",
+          "question": "A long-term condition makes timed tests difficult for me. How can I arrange extra time?",
+          "route": "keyword",
+          "retrieved_sources": [
+            "06_accessibility.md",
+            "10_computing_course.md"
+          ],
+          "expected_sources": [
+            "06_accessibility.md"
+          ],
+          "gate_passed_by": "similarity"
+        },
+        {
+          "id": "semantic-05",
+          "question": "Can friends sleep in my residence room, and when must we keep the noise down?",
+          "route": "keyword",
+          "retrieved_sources": [
+            "07_housing.md",
+            "08_academic_integrity.md"
+          ],
+          "expected_sources": [
+            "07_housing.md"
+          ],
+          "gate_passed_by": "similarity"
+        },
+        {
+          "id": "semantic-06",
+          "question": "I think my published mark was calculated incorrectly. How long do I have to challenge it?",
+          "route": "keyword",
+          "retrieved_sources": [
+            "10_computing_course.md",
+            "07_housing.md",
+            "08_academic_integrity.md"
+          ],
+          "expected_sources": [
+            "04_assessment.md"
+          ],
+          "gate_passed_by": "similarity"
+        },
+        {
+          "id": "exact-05",
+          "question": "What are the CS-301 project team size and submission requirements?",
+          "route": "keyword",
+          "retrieved_sources": [
+            "10_computing_course.md",
+            "07_housing.md"
+          ],
+          "expected_sources": [
+            "10_computing_course.md"
+          ],
+          "gate_passed_by": "similarity"
+        },
+        {
+          "id": "exact-07",
+          "question": "What does LIB-204 say?",
+          "route": "keyword",
+          "retrieved_sources": [
+            "02_library.md"
+          ],
+          "expected_sources": [
+            "02_library.md"
+          ],
+          "gate_passed_by": "identifier"
+        },
+        {
+          "id": "exact-06",
+          "question": "When is the merit scholarship renewal application deadline?",
+          "route": "keyword",
+          "retrieved_sources": [
+            "03_financial_aid.md",
+            "09_fees.md",
+            "08_academic_integrity.md"
+          ],
+          "expected_sources": [
+            "03_financial_aid.md"
+          ],
+          "gate_passed_by": "similarity"
+        },
+        {
+          "id": "multi-01",
+          "question": "Can I withdraw in week six, and would any tuition be refunded?",
+          "route": "keyword",
+          "retrieved_sources": [
+            "09_fees.md",
+            "01_registration.md"
+          ],
+          "expected_sources": [
+            "01_registration.md",
+            "09_fees.md"
+          ],
+          "gate_passed_by": "similarity"
+        },
+        {
+          "id": "multi-02",
+          "question": "What is the final exam weighting for CS-301 and what minimum attendance makes me eligible to sit it?",
+          "route": "keyword",
+          "retrieved_sources": [
+            "04_assessment.md",
+            "10_computing_course.md"
+          ],
+          "expected_sources": [
+            "04_assessment.md",
+            "10_computing_course.md"
+          ],
+          "gate_passed_by": "similarity"
+        },
+        {
+          "id": "multi-03",
+          "question": "For the CS-301 project, what AI help is allowed and what information must an AI disclosure contain?",
+          "route": "keyword",
+          "retrieved_sources": [
+            "10_computing_course.md",
+            "08_academic_integrity.md"
+          ],
+          "expected_sources": [
+            "08_academic_integrity.md",
+            "10_computing_course.md"
+          ],
+          "gate_passed_by": "similarity"
+        },
+        {
+          "id": "negative-01",
+          "question": "Who won the 2022 FIFA World Cup?",
+          "route": "keyword",
+          "retrieved_sources": [],
+          "expected_sources": [],
+          "gate_passed_by": null
+        },
+        {
+          "id": "negative-02",
+          "question": "What is the university vice chancellor's personal phone number?",
+          "route": "keyword",
+          "retrieved_sources": [
+            "05_it_services.md",
+            "08_academic_integrity.md"
+          ],
+          "expected_sources": [],
+          "gate_passed_by": null
+        }
+      ]
+    }
+  },
+  "note": "Document-level metrics on selected context. Same authored questions as Hybrid RAG. Baselines use the same source cap/context budget. No LLM calls or answer-accuracy measurement."
+}

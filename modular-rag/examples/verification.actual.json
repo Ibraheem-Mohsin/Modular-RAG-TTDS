@@ -1,0 +1,70 @@
+{
+  "verified_at_utc": "2026-11-29T16:07:09.087910+00:00",
+  "project_version": "1.0.0",
+  "python": "3.12.13",
+  "platform": "Darwin x86_64",
+  "dependencies": {
+    "numpy": "1.26.4",
+    "sentence-transformers": "5.1.2",
+    "transformers": "4.57.6",
+    "torch": "2.2.2",
+    "scipy": "1.15.3",
+    "scikit-learn": "1.7.2",
+    "streamlit": "1.51.0",
+    "pytest": "8.4.2"
+  },
+  "index_family": "modular-rag",
+  "index_schema_version": 1,
+  "tokenizer_version": "whole-code-v4",
+  "tests": {
+    "passed": 72,
+    "failed": 0,
+    "skipped": 0,
+    "command": "RUN_INTEGRATION=1 python -m pytest -q -p no:cacheprovider"
+  },
+  "setup_checks": [
+    "Documented requirements installation succeeded in the temporary Python 3.12 environment",
+    "modular-rag entry point displayed its help",
+    "pip check found no broken requirements"
+  ],
+  "ui_checks": [
+    "Real-index metrics rendered",
+    "Missing-key error displayed",
+    "Mocked OpenAI call used low reasoning",
+    "Router/reranker/generator changed successfully",
+    "Extractive answer displayed",
+    "Credential excluded from exported trace",
+    "Blank query cleared previous result"
+  ],
+  "api_generation": {
+    "model": "gpt-6-luna",
+    "reasoning_effort": "low",
+    "live_verified": false,
+    "note": "HTTP tests and UI API success use mocks. No live paid API request was made."
+  },
+  "examples": "Real local retrieval, context selection, extractive generation and gate traces; no LLM-generated answer is bundled.",
+  "dataset_comparison": {
+    "matches_hybrid_documents": true,
+    "matches_hybrid_questions": true,
+    "sha256": {
+      "data/documents/01_registration.md": "6c9ea0b875a25d6e4061394d4db82e92d88f8b62432221d34f2272e90930a147",
+      "data/documents/02_library.md": "0a3a9ff1b7ec5be9c120f2800c022946e7ff8293d8d169122f12b128122ce741",
+      "data/documents/03_financial_aid.md": "c4fd7ecaa74226567073a07c96683ca614ac9533c886aa37db1369f798a8a773",
+      "data/documents/04_assessment.md": "2c19faa877b73b0618be9350dfb6e36441570f691b366d96473adbf6a3fcffe4",
+      "data/documents/05_it_services.md": "2874ae22822dafd6aea0b63bbcb196841c58ee66a6670501d8c36e49365c6f46",
+      "data/documents/06_accessibility.md": "c40c086b3fcebb79bf79e01b5d4769b11a600e447d231284d180c79dac539753",
+      "data/documents/07_housing.md": "0eb1fb6d34308ce40d933dabb691f06d72338b0a78c150291164444d1f3cec9b",
+      "data/documents/08_academic_integrity.md": "dc3681f1d7bf01f98a74813779227746ab52a0c69619d2d9c911249c93a3f3ab",
+      "data/documents/09_fees.md": "94c494bc87e862a2df44b1040195cdc7eb2ec1a9346967626f169c35ae8c45a7",
+      "data/documents/10_computing_course.md": "89284d7850cb601488df8f7866856236a603c8367f0882bd4f8ea60e07cbe658",
+      "data/evaluation.json": "c3dc5e937b21e485178424b3f41641a7045743383b043cb3053c7014c9650934"
+    }
+  },
+  "limits": [
+    "Authored toy benchmark; retrieval metrics do not establish generated-answer accuracy.",
+    "Real API latency and generated-answer quality have not been verified.",
+    "Only the Python 3.12 Intel macOS environment was exercised."
+  ],
+  "regenerated_by": "scripts/regenerate_examples.py",
+  "manual_checks_note": "setup_checks and ui_checks come from an earlier manual run; this script did not re-run them."
+}
