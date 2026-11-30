@@ -3,7 +3,7 @@
 A standalone **Modular Retrieval-Augmented Generation** implementation with
 replaceable routing, retrieval, reranking, context-building and generation stages.
 The default answer generator uses the **OpenAI Responses API, GPT-6 Luna, low
-reasoning**. A local extractive preview runs without an API key.
+reasoning**. 
 
 The project includes a CLI, Streamlit demo, configuration profiles, original
 handbook documents, labeled evaluation questions, tests and actual local traces.
