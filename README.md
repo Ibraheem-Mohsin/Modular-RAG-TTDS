@@ -11,44 +11,7 @@ handbook documents, labeled evaluation questions, tests and actual local traces.
 
 
 
-## Collection and dependencies
 
-`data/documents/` contains ten Northbridge University handbook
-documents and all its rules and policies.
-
-Use **Python 3.11–3.12**; Python 3.12 is tested. The Python dependencies are
-listed with pinned versions in `requirements.txt` and declared identically in
-`pyproject.toml`: NumPy 1.26.4, Sentence Transformers 5.7.0, Transformers 4.57.6,
-SciPy 1.17.1, scikit-learn 1.8.0 and Streamlit 1.67.0. PyTorch is explicitly pinned to 2.2.2 for Intel macOS compatibility.
-
-MiniLM embedding inference runs locally on the CPU. It is the same pinned model
-as Hybrid RAG, not a local chat model. The first setup needs internet access to
-download Python packages and embedding weights. API generation requires an
-OpenAI API key, internet access and API credits. API calls use Python's standard
-HTTP library, so a separate OpenAI SDK is unnecessary.
-
-The dependency pins retain **Torch 2.2.2 for Intel macOS** and use the
-requested **Transformers 4.57.6**, with **Sentence Transformers 5.7.0**.
-Hugging Face Hub is pinned to **0.36.2** because Transformers 4.57.6 requires
-Hub below 1.0. Sentence Transformers 6.3.0 requires Transformers 5.x, so 5.7.0
-is used for this 4.57 setup. **Streamlit 1.67.0**, packaging 26.1 and
-python-dotenv 1.2.2 remain unchanged.
-
-Two compatibility pins are essential: **NumPy 1.26.4**, because the Torch 2.2.2
-NumPy bridge fails with NumPy 2, and **PyArrow 25.0.1**, because PyArrow 26 requires
-NumPy 2 even though this conditional requirement is absent from its package
-metadata. SciPy 1.17.1 and scikit-learn 1.8.0 support NumPy 1.26.4. Use Python
-3.11 or 3.12.
-
-This combination was checked on Python 3.12 / Intel macOS with real MiniLM
-indexing and retrieval, mocked API generation, and Streamlit app startup and
-question submission. No paid API requests were made. Earlier saved verification
-artifacts describe the previous dependency versions.
-
-Sources: [Transformers 4.57.6 requirements](https://pypi.org/pypi/transformers/4.57.6/json),
-[Sentence Transformers 5.7.0 requirements](https://pypi.org/pypi/sentence-transformers/5.7.0/json),
-[Streamlit 1.67.0 requirements](https://pypi.org/pypi/streamlit/1.67.0/json), and
-[PyArrow's NumPy compatibility boundary](https://github.com/apache/arrow/issues/53954).
 
 ## Setup and execution
 
