@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "university-modular-rag"
+version = "1.0.0"
+description = "Composable RAG with query routing, retriever selection and MMR reranking"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+  "numpy==1.26.4",
+  "torch==2.2.2",
+  "sentence-transformers==5.7.0",
+  "transformers==4.57.6",
+  "scipy==1.17.1",
+  "scikit-learn==1.8.0",
+  "huggingface-hub==0.36.2",
+  "packaging==26.1",
+  "streamlit==1.67.0",
+  "pyarrow==25.0.1",
+  "python-dotenv==1.2.2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==8.4.2"]
+
+[project.scripts]
+modular-rag = "modular_rag.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["modular_rag*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["integration: real local embedding model; set RUN_INTEGRATION=1"]

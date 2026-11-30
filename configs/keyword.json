@@ -1,0 +1,1 @@
+{"router":"keyword", "reranker":"identity", "generator":"openai", "model":"gpt-6-luna", "reasoning_effort":"low"}
